@@ -256,8 +256,14 @@ func _process(delta: float) -> void:
 			_names[i] = ""
 			continue
 		var g := sin(_mix[i] * PI * 0.5)
-		p.volume_db = linear_to_db(maxf(g, 0.0001)) + float(TRACK_DB.get(_names[i], 0.0)) + DUCK_DB * _duck
-		p.stream_paused = silent
+		var db := linear_to_db(maxf(g, 0.0001)) + float(TRACK_DB.get(_names[i], 0.0)) + DUCK_DB * _duck
+		# Only touch the player when something changed: on the web build music plays as
+		# Web Audio samples, and every stream_paused write re-pauses/resumes the sample
+		# (restarting its buffer source), which made the music stutter every frame.
+		if absf(p.volume_db - db) > 0.05:
+			p.volume_db = db
+		if p.stream_paused != silent:
+			p.stream_paused = silent
 	# Pause muffle: low-pass the music bus while the pause menu is open in a chapter.
 	if _lowpass:
 		var muffle := Settings.music_pause_muffle and Game.in_level and get_tree().paused
