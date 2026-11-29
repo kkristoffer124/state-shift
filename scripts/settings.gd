@@ -40,6 +40,10 @@ var mute_all := false
 var mute_unfocused := false
 var pitch_variation := 1.0
 var pause_duck := 1.0
+var music_in_menus := true
+var music_tracks := 0
+var music_jingle_duck := true
+var music_pause_muffle := true
 # --- Video ---
 var fullscreen := false
 var vsync := true
@@ -143,6 +147,10 @@ const DEFS := [
 	["mute_unfocused", "audio", "bool", "Mute in background", "Mute while the game window / browser tab is not focused.", {}],
 	["pitch_variation", "audio", "choice", "Pitch variation", "How much repeated sounds vary in pitch.", {"values": [0.0, 0.5, 1.0, 2.0], "labels": ["Off", "Subtle", "Normal", "Wild"]}],
 	["pause_duck", "audio", "choice", "Volume when paused", "Lowers the sound while the pause menu is open.", {"values": [1.0, 0.5, 0.25, 0.0], "labels": ["Full", "Half", "Quiet", "Silent"]}],
+	["music_in_menus", "audio", "bool", "Menu music", "Play the title theme on the title and end screens.", {}],
+	["music_tracks", "audio", "choice", "Chapter music", "Which track plays in the chapters: each area's own, a random one per chapter, or the title theme.", {"values": [0, 1, 2], "labels": ["By area", "Shuffled", "Title theme"]}],
+	["music_jingle_duck", "audio", "bool", "Duck music for jingles", "Lowers the music while the chapter-clear fanfare plays.", {}],
+	["music_pause_muffle", "audio", "bool", "Muffle music when paused", "Softens the music (low-pass) while the pause menu is open.", {}],
 	# Video
 	["fullscreen", "video", "bool", "Fullscreen", "Fill the screen (on web: browser fullscreen).", {}],
 	["vsync", "video", "bool", "V-Sync", "Sync frames to the monitor to stop tearing.", {"desktop_only": true}],
