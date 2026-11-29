@@ -323,7 +323,7 @@ func _solve_12() -> void:
 	await _to_ice()
 	await _until(func() -> bool: return p.is_on_floor() and p.global_position.y < 1.0, 400)
 	await _until(_gate_open("CorridorShutter"), 200)
-	await _go_to(Vector3(30, 0, 5), 600, 0.2, func() -> bool: return p.global_position.x > 26.0 and p.is_on_floor() and Vector2(p.velocity.x, p.velocity.z).length() < 0.2)
+	await _go_to(Vector3(30, 0, 5), 600, 0.2, func() -> bool: return p.global_position.x > 24.5 and p.is_on_floor() and Vector2(p.velocity.x, p.velocity.z).length() < 0.2)
 	await _tap("heat")
 	await _go_to(Vector3(29.5, 0, 5), 400, 0.2, func() -> bool: return p.state == Player3D.State.STEAM)
 	await _go_to(Vector3(60, 0, 5), 900, 0.2, _x_gt(45.5))

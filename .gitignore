@@ -4,3 +4,6 @@
 
 # Local
 *.tmp
+
+# Claude Code session worktrees
+.claude/worktrees/

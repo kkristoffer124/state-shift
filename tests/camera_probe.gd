@@ -26,6 +26,8 @@ var _prev_arm := -1.0
 var _prev_cut := INF
 var _cur_level := 0
 var _camtrace := false
+var _tr_a := 0
+var _tr_b := -1
 
 
 func _ready() -> void:
@@ -38,6 +40,10 @@ func _ready() -> void:
 			_shot_dir = a.substr(8)
 		elif a == "--camtrace":
 			_camtrace = true
+		elif a.begins_with("--trace="):  # --trace=<from>,<to>: every frame in that range
+			_camtrace = true
+			_tr_a = int(a.substr(8).get_slice(",", 0))
+			_tr_b = int(a.substr(8).get_slice(",", 1))
 		elif a.begins_with("--every="):
 			_every = int(a.substr(8))
 	if _shot_dir != "":
@@ -91,7 +97,7 @@ func _measure() -> void:
 	var cpos := cam.global_position
 	var ppos := p.global_position
 	_m.frames += 1
-	if _camtrace and _frame % 30 == 0:
+	if _camtrace and (_frame % 30 == 0 or (_frame >= _tr_a and _frame <= _tr_b)):
 		print("    f%d p=%s cam=%s yaw=%.0f pitch=%.0f/%.0f arm=%.2f won=%s" % [_frame, _r(ppos), _r(cpos), rad_to_deg(rig.yaw), rad_to_deg(rig.pitch), rad_to_deg(rig._tp_pitch), rig._arm, p.won])
 	var iso := rig.mode == V3D.CameraMode.ISOMETRIC
 	# Arm length (perspective modes).

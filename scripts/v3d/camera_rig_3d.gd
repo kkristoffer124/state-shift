@@ -26,6 +26,8 @@ const Mode := V3D.CameraMode
 ## The third-person arm stays on this side of walls and big glass panes (small glass
 ## and thin props are excluded per body; grates are see-through, the blob passes them).
 const ARM_MASK := V3D.MASK_CAMERA | V3D.L_GLASS
+## Shortest arm (m) the camera hops through a grate to (see _grate_hop()).
+const GRATE_HOP_MIN := 1.4
 const SH_MARKER := preload("res://shaders/v3d/landing_marker.gdshader")
 
 @export var mode: V3D.CameraMode = V3D.CameraMode.THIRD_PERSON
@@ -101,6 +103,8 @@ var _view_key := INF
 var _marker_on := false
 ## Bodies the third-person arm ignores (thin / small props: pipes, cables, flasks...).
 var _arm_exclude: Array[RID] = []
+## Grate the arm is currently stopped in front of (see _grate_hop()).
+var _grate_hold := RID()
 var _zones: Array = []
 
 
@@ -416,10 +420,13 @@ func _update_tp(p: Vector3, delta: float) -> void:
 	if ceil_y < INF:
 		var room := (ceil_y - 0.45) - _focus.y
 		want_pitch = maxf(want_pitch, -asin(clampf(room / _dist, -0.9, 0.9)))
-	var down := _ray(_focus, _focus + Vector3.DOWN * 6.0)
-	if not down.is_empty():
-		var below := _focus.y - ((down.position as Vector3).y + 0.45)
-		want_pitch = minf(want_pitch, asin(clampf(below / _dist, -0.9, 0.9)))
+	# Floor under the focus, and under the far end of the arm (a deck / ledge behind the
+	# blob lifts the camera over it instead of snagging the arm on its edge).
+	for from in [_focus, _focus + hdir * _dist * 0.8]:
+		var down := _ray(from, from + Vector3.DOWN * 6.0)
+		if not down.is_empty():
+			var below := _focus.y - ((down.position as Vector3).y + 0.45)
+			want_pitch = minf(want_pitch, asin(clampf(below / _dist, -0.9, 0.9)))
 	# Wall right behind: look over it from higher up if that frees the arm.
 	var free_now := _probe(want_pitch, yaw)
 	if free_now < _dist * 0.6 and want_pitch > deg_to_rad(-45.0):
@@ -439,7 +446,7 @@ func _update_tp(p: Vector3, delta: float) -> void:
 
 	var b := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _tp_pitch)
 	var dir := b * Vector3(0, 0, 1)
-	var free := _probe(_tp_pitch, yaw)
+	var free := _grate_hop(_probe(_tp_pitch, yaw), dir)
 	# Spring arm: in quickly (never through a wall), out slowly once it stays free.
 	if _snap:
 		_arm = free
@@ -463,6 +470,46 @@ func _auto_step(step: float, delta: float, max_rate := 1.6) -> float:
 	if _snap or delta <= 0.0:
 		return step
 	return clampf(step, -max_rate * delta, max_rate * delta)
+
+
+## The arm sweep ignores grates (the blob passes them, they're see-through), so a camera
+## trailing the blob through a grate wall would drag through the bars and fill the view
+## with them. Instead, once the blob is far enough past a grate that the arm can stop on
+## its side with a decent length, the camera hops through (one-frame cut) and stays on
+## the blob's side; close to the grate the camera stays behind it, far enough off the bars.
+## Only for grate walls (see below).
+func _grate_hop(free: float, dir: Vector3) -> float:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 0.28
+	q.shape = sphere
+	q.transform = Transform3D(Basis(), _focus)
+	q.motion = dir * free
+	q.collision_mask = V3D.L_GRATE
+	q.exclude = _arm_exclude
+	var space := get_world_3d().direct_space_state
+	var res := space.cast_motion(q)
+	if res.size() != 2 or res[0] >= 1.0:
+		_grate_hold = RID()
+		return free
+	var d := free * res[0]
+	# Which grate: probe just past the stop point.
+	q.transform = Transform3D(Basis(), _focus + dir * (free * res[1]))
+	q.motion = Vector3.ZERO
+	var info := space.get_rest_info(q)
+	var rid: RID = info.get("rid", RID())
+	if rid != _grate_hold:
+		_grate_hold = RID()
+		# Grate floors / ceilings are handled by the tilt rays (the camera stays on the
+		# blob's side and follows it through the opening); only grate walls hop.
+		if absf((info.get("normal", Vector3.UP) as Vector3).y) > 0.5:
+			return free
+		# Hop once the trailing camera would come within ~2.2 m of the bars (and the arm
+		# left on this side is still long enough to frame the blob).
+		if d < GRATE_HOP_MIN or minf(_arm, free) - d > 2.5:
+			return free
+		_grate_hold = rid
+	return maxf(d, 0.6)
 
 
 ## Free distance (m) from the focus along the camera arm at `p_angle` / `y_angle`.

@@ -216,7 +216,7 @@ look = 4
 tint = Color(0.55, 0.6, 0.7, 1)
 
 [node name="GrateWall" type="StaticBody3D" parent="Blocks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.1, 1.25, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.2, 1.25, 5)
 script = ExtResource("block")
 size = Vector3(0.4, 2.5, 2)
 kind = 1
@@ -239,9 +239,9 @@ size = Vector3(8.6, 0.6, 0.3)
 look = 3
 
 [node name="Gantry" type="StaticBody3D" parent="Blocks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 7.75, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 7.75, 5)
 script = ExtResource("block")
-size = Vector3(13, 0.5, 7)
+size = Vector3(9, 0.5, 7)
 look = 4
 tint = Color(0.4, 0.42, 0.5, 1)
 
@@ -294,10 +294,10 @@ size = Vector3(3.4, 14.5, 6)
 push_strength = 56.0
 
 [node name="GantrySpikes" type="Area3D" parent="Zones"]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 37.5, 7, 5)
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 35.5, 7, 5)
 script = ExtResource("zone")
 kind = 0
-size = Vector3(11, 1, 6.6)
+size = Vector3(7, 1, 6.6)
 
 [node name="Goal" type="Area3D" parent="Zones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 2.7, 5)
@@ -457,23 +457,23 @@ look = 4
 tint = Color(0.35, 0.36, 0.45, 1)
 
 [node name="GantryPostC" type="StaticBody3D" parent="Decor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.85, 4.5, 1.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.85, -0.2, 1.65)
 script = ExtResource("block")
-size = Vector3(0.3, 6, 0.3)
+size = Vector3(0.3, 15.4, 0.3)
 look = 4
 tint = Color(0.35, 0.36, 0.45, 1)
 
 [node name="GantryPostD" type="StaticBody3D" parent="Decor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.85, 4.5, 8.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.85, -0.2, 8.35)
 script = ExtResource("block")
-size = Vector3(0.3, 6, 0.3)
+size = Vector3(0.3, 15.4, 0.3)
 look = 4
 tint = Color(0.35, 0.36, 0.45, 1)
 
 [node name="GantryLights" type="StaticBody3D" parent="Decor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 7.475, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 7.475, 5)
 script = ExtResource("block")
-size = Vector3(12, 0.05, 0.2)
+size = Vector3(8, 0.05, 0.2)
 kind = 4
 look = 5
 tint = Color(1, 0.4, 0.3, 1)
@@ -654,7 +654,7 @@ fitting = 1
 tube_length = 1.6
 
 [node name="GantryLamp" type="OmniLight3D" parent="Decor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 7.2, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 7.2, 5)
 script = ExtResource("lamp")
 light_color = Color(1, 0.45, 0.35, 1)
 light_energy = 1.6
