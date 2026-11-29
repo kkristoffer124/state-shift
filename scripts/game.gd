@@ -240,6 +240,8 @@ func level_complete() -> void:
 	if testing or _transitioning:
 		return
 	_transitioning = true
+	# The player just played the chapter-clear fanfare: dip the music under it.
+	Music.duck_for_jingle()
 	var session := _session
 	var index := level_index
 	var record := Save.record_chapter(index, chapter_time, chapter_deaths)
