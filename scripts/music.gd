@@ -21,8 +21,9 @@ const TRACKS := {
 }
 ## Environment theme (EnvTheme.THEMES) -> chapter track.
 const AREA_TRACKS := {"lab": "lab", "cryo": "cryo", "sewer": "sewer", "boiler": "boiler", "rooftop": "rooftop"}
-## Per-track trim (dB): the cutscene tracks sit under the scenes' own ambience / SFX.
-const TRACK_DB := {"intro": -3.0, "ending": -1.5}
+## Per-track trim (dB): the cutscene tracks sit under the scenes' own ambience / SFX;
+## sewer (-15.9 dB RMS) and cryo (-19.6) are pulled toward the others (~-18.3).
+const TRACK_DB := {"intro": -3.0, "ending": -1.5, "sewer": -1.5, "cryo": 1.0}
 ## track_for_scene() result for scenes Music doesn't know (tests, tools): keep playing.
 const KEEP := "-"
 const DUCK_DB := -10.0
